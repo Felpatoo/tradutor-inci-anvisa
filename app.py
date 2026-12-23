@@ -452,7 +452,9 @@ def pesquisar(inci):
     dados = resposta.json()
 
     try:
-        dados["results"][0]["result"]["data"]["dsr"]["DS"][0]
+        # A atribuição é necessária: no Streamlit, uma expressão solta
+        # é exibida na tela.
+        _ = dados["results"][0]["result"]["data"]["dsr"]["DS"][0]
     except (KeyError, IndexError, TypeError):
         raise ErroConsulta("Resposta inesperada da base da ANVISA.")
 
